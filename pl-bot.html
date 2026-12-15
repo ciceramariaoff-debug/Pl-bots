@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PL Bot</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.462.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#06080f;--panel:#0c1120;--panel2:#121a33;--line:#1c2850;--text:#e8eefc;--muted:#8d99ba;--neon:#22e6ff;--hot:#ff7a2f;--good:#3dff9a;--bad:#ff4d6d;--cur-ui:auto;--cur-aim:crosshair}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{cursor:var(--cur-ui)}
+html *{cursor:inherit!important}
+.arena,.arena *{cursor:var(--cur-aim)!important}
+body{background:var(--bg);color:var(--text);font:500 15px/1.55 Manrope,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.brand b{font-family:"Chakra Petch",Manrope,sans-serif}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+nav{position:sticky;top:0;height:100vh;padding:22px 14px;border-right:1px solid var(--line);background:#080c18;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.brand i{width:38px;height:38px;padding:8px;border-radius:11px;background:#0a2230;color:var(--neon);box-shadow:0 0 18px #22e6ff44}
+.brand b{font-size:20px;letter-spacing:.5px}
+nav button{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid transparent;border-radius:11px;background:none;color:var(--muted);font:inherit;font-weight:600;text-align:left}
+nav button:hover{color:var(--text);background:#0e1530}
+nav button.on{color:var(--neon);background:#0a1c2c;border-color:#22e6ff55;box-shadow:0 0 16px #22e6ff22}
+nav svg{width:19px;height:19px;flex:none}
+main{padding:34px clamp(16px,4vw,48px);max-width:980px;width:100%}
+.page{display:none}.page.on{display:block}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;text-shadow:0 0 24px #22e6ff55}
+h2{font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+h2 svg{width:20px;height:20px;color:var(--neon)}
+.sub{color:var(--muted);margin:10px 0 26px;max-width:60ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.card ul{list-style:none;display:grid;gap:10px}
+.card li{display:flex;gap:10px;align-items:flex-start;color:#c6d0ea}
+.card li svg{width:17px;height:17px;margin-top:3px;color:var(--neon);flex:none}
+.decl{border-color:#3dff9a66;background:linear-gradient(180deg,#0b1d1a,var(--panel));box-shadow:0 0 22px #3dff9a14}
+.decl h2 svg{color:var(--good)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:3px}
+.seg button{padding:7px 14px;border:0;border-radius:8px;background:none;color:var(--muted);font:inherit;font-weight:600}
+.seg button.on{background:#0a1c2c;color:var(--neon)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:11px;border:1px solid var(--neon);background:#0a1c2c;color:var(--neon);font:inherit;font-weight:700;box-shadow:0 0 16px #22e6ff2a}
+.btn:hover{background:#0d2a40}.btn.ghost{border-color:var(--line);color:var(--text);box-shadow:none;background:var(--panel2)}
+.btn svg{width:17px;height:17px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 14px}
+.stat small{color:var(--muted);display:block}.stat b{font:700 22px "Chakra Petch",sans-serif}
+.arena{position:relative;height:clamp(300px,52vh,460px);border:1px solid #22e6ff44;border-radius:16px;overflow:hidden;touch-action:none;user-select:none;background:radial-gradient(circle at 50% 50%,#0d1630,#070b16);box-shadow:inset 0 0 40px #22e6ff10}
+.arena:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/44px 44px}
+.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+.tg{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0 12%,var(--hot) 13% 38%,#fff 39% 52%,var(--hot) 53%);box-shadow:0 0 18px #ff7a2f99}
+.tg:after{content:"";position:absolute;inset:-2px;border:2px solid var(--neon);border-radius:50%;animation:ring var(--life) linear forwards}
+@keyframes ring{from{transform:scale(2.4);opacity:.9}to{transform:scale(1);opacity:.25}}
+.ai{border-color:#22e6ff44}.ai .body{color:#cfd9f3}.ai li{display:list-item;list-style:disc;margin-left:18px}
+.ai ul{display:block}.ai .body p{margin-bottom:8px}
+.err{color:var(--bad);font-size:14px;margin-top:8px}
+#rbox{height:260px;border-radius:16px;border:1px solid var(--line);display:grid;place-items:center;text-align:center;font:700 clamp(20px,4vw,30px) "Chakra Petch",sans-serif;background:var(--panel);padding:20px}
+#rbox.wait{background:#2a0e18;border-color:var(--bad)}#rbox.go{background:#0c2a1b;border-color:var(--good);color:var(--good);box-shadow:0 0 30px #3dff9a33}
+#rbox small{display:block;font:500 15px Manrope,sans-serif;color:var(--muted);margin-top:6px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px}
+.bars div{flex:1;background:linear-gradient(var(--neon),#0a4a66);border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.bars span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input[type=text],input[type=password]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+input:focus,button:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+.curs{display:flex;flex-wrap:wrap;gap:10px}
+.curs button{width:92px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font:inherit;font-size:12px;display:grid;gap:6px;justify-items:center}
+.curs button.on{border-color:var(--neon);color:var(--neon);box-shadow:0 0 14px #22e6ff2a}
+.curs img,.curs svg{width:28px;height:28px}
+@media(max-width:820px){
+ .app{display:block}
+ nav{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px;z-index:5;border-right:0;border-top:1px solid var(--line);justify-content:space-around}
+ .brand{display:none}nav button{flex-direction:column;gap:3px;font-size:11px;padding:7px 10px}
+ main{padding-bottom:96px}.stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.tg:after{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav>
+ <div class="brand"><i data-lucide="bot"></i><b>PL Bot</b></div>
+ <button data-p="c" class="on"><i data-lucide="scroll-text"></i><span data-i="nc"></span></button>
+ <button data-p="t"><i data-lucide="crosshair"></i><span data-i="nt"></span></button>
+ <button data-p="r"><i data-lucide="zap"></i><span data-i="nr"></span></button>
+ <button data-p="s"><i data-lucide="settings"></i><span data-i="ns"></span></button>
+</nav>
+<main>
+<section class="page on" id="p-c">
+ <h1>PL Bot</h1>
+ <p class="sub" id="heroSub"></p>
+ <div class="card"><h2><i data-lucide="heart-handshake"></i><span data-i="ch"></span></h2>
+  <ul><li><i data-lucide="user"></i><span id="credMaker"></span></li>
+  <li><i data-lucide="sparkles"></i><span data-i="c2"></span></li>
+  <li><i data-lucide="shapes"></i><span data-i="c3"></span></li>
+  <li><i data-lucide="code-2"></i><span data-i="c4"></span></li></ul></div>
+ <div class="card"><h2><i data-lucide="file-text"></i><span data-i="th"></span></h2>
+  <ul><li><i data-lucide="check"></i><span data-i="t1"></span></li><li><i data-lucide="check"></i><span data-i="t2"></span></li>
+  <li><i data-lucide="check"></i><span data-i="t3"></span></li><li><i data-lucide="check"></i><span data-i="t4"></span></li>
+  <li><i data-lucide="check"></i><span data-i="t5"></span></li></ul></div>
+ <div class="card decl"><h2><i data-lucide="shield-check"></i><span data-i="dh"></span></h2><p data-i="dp"></p></div>
+</section>
+
+<section class="page" id="p-t">
+ <h1 data-i="nt"></h1><p class="sub" data-i="tsub"></p>
+ <div class="row"><div class="seg" id="diff"><button data-d="easy" data-i="de"></button><button data-d="mid" class="on" data-i="dm"></button><button data-d="hard" data-i="dd"></button></div>
+  <button class="btn" id="go"><i data-lucide="play"></i><span data-i="start"></span></button></div>
+ <div class="stats"><div class="stat"><small data-i="sh"></small><b id="sHit">0</b></div><div class="stat"><small data-i="sa"></small><b id="sAcc">-</b></div><div class="stat"><small data-i="sm"></small><b id="sAvg">-</b></div><div class="stat"><small data-i="sl"></small><b id="sLeft">20</b></div></div>
+ <div class="arena" id="arena"><div class="msg" id="aMsg"></div></div>
+ <div class="card ai" id="tAi" hidden style="margin-top:16px"></div>
+</section>
+
+<section class="page" id="p-r">
+ <h1 data-i="nr"></h1><p class="sub" data-i="rsub"></p>
+ <div id="rbox" tabindex="0"></div>
+ <div class="card" style="margin-top:16px"><h2><i data-lucide="bar-chart-3"></i><span data-i="rh"></span></h2><div class="bars" id="bars"></div></div>
+ <div class="card ai" id="rAi" hidden></div>
+</section>
+
+<section class="page" id="p-s">
+ <h1 data-i="ns"></h1><p class="sub"></p>
+ <div class="card"><h2><i data-lucide="languages"></i><span data-i="lang"></span></h2>
+  <div class="seg" id="langSeg" style="width:max-content"><button data-l="pt">Português</button><button data-l="en">English</button></div>
+  <label data-i="yn"></label><input type="text" id="nameIn" maxlength="20"></div>
+ <div class="card"><h2><i data-lucide="mouse-pointer-2"></i><span data-i="cur"></span></h2>
+  <div class="curs" id="curs"></div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="pick"><i data-lucide="image-plus"></i><span data-i="img"></span></button></div>
+  <input type="file" id="file" accept="image/*" hidden><p class="sub" style="margin:0" data-i="curN"></p></div>
+ <div class="card"><h2><i data-lucide="key-round"></i><span data-i="ai"></span></h2>
+  <label data-i="key"></label><input type="password" id="keyIn" autocomplete="off">
+  <label data-i="model"></label><input type="text" id="modelIn">
+  <div class="row" style="margin-top:14px"><button class="btn" id="save"><i data-lucide="save"></i><span data-i="save"></span></button>
+  <button class="btn ghost" id="test"><i data-lucide="plug-zap"></i><span data-i="test"></span></button>
+  <button class="btn ghost" id="clear"><i data-lucide="trash-2"></i><span data-i="clear"></span></button></div>
+  <p id="cfgMsg" class="sub" style="margin:0"></p></div>
+</section>
+</main></div>
+
+<script>
+const DEFAULT_KEY = "AQ.Ab8RN6JBDaMmvhGLYHGTYeQ1cfP4dLoU0gCqrfambEHVpZ_0SQ"; // chave padrão. Se colar outra na aba Config, ela tem prioridade.
+const icons=()=>window.lucide&&lucide.createIcons();
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const L={
+pt:{nc:"Créditos",nt:"Treino",nr:"Reflexos",ns:"Config",hero:"Treino de mira e reflexos para Prison Life, feito por {n}.",ch:"Créditos",maker:"Criador: {n}",c2:"Análise por IA: Google Gemini",c3:"Ícones: Lucide",c4:"Código feito com ajuda do Claude (Anthropic)",th:"Termos de uso",t1:"Uso gratuito, só para treinar e se divertir.",t2:"Seus dados e sua chave de IA ficam salvos só neste navegador.",t3:"Ao usar a IA, um resumo dos números do treino é enviado ao Google Gemini. Não envie dados pessoais.",t4:"A IA pode errar. Use as dicas como guia.",t5:"Prison Life e Roblox pertencem aos seus donos. Este site não é afiliado a eles.",dh:"Isto não é hack nem exploração",dp:"O PL Bot não se conecta ao Roblox nem ao Prison Life, não lê nem altera o jogo e não automatiza nada. É só um site de treino que roda no seu navegador.",
+tsub:"Acerte 20 alvos. Seu cursor vira uma mira durante o treino.",de:"Fácil",dm:"Médio",dd:"Difícil",start:"Iniciar",again:"Treinar de novo",sh:"Acertos",sa:"Precisão",sm:"Tempo médio",sl:"Restantes",idle:"Aperte Iniciar para começar.",
+ait:"Análise do PL Bot",wait:"PL Bot está analisando…",redo:"Analisar de novo",aiOff:"Sem IA agora ({e}). Dicas locais:",ask:"Pedir dicas ao PL Bot",
+rsub:"Clique assim que a tela ficar verde. São 5 rodadas.",rh:"Suas médias recentes",rIdle:"Clique para começar",rWait:"Espere o verde…",rGo:"AGORA!",rEarly:"Cedo demais!",rNext:"Clique para continuar",rEarlyS:"Clique para tentar de novo",
+lang:"Idioma",yn:"Seu nome",cur:"Cursor",img:"Usar minha imagem",curN:"Este é o cursor real do sistema. Durante o treino ele vira a mira.",ai:"IA (Gemini)",key:"Chave da API Gemini",model:"Modelo",save:"Salvar",test:"Testar conexão",clear:"Apagar histórico",saved:"Salvo!",ok:"Conexão OK.",cDef:"Padrão",cArrow:"Seta neon",cDot:"Ponto",cRing:"Anel",cDia:"Diamante",cImg:"Minha imagem",
+lg:"português do Brasil",
+l1:"Sua precisão está baixa: mire primeiro, clique depois.",l2:"Você demora para acertar: confie no olho e reduza o tempo de reação.",l3:"Muitos alvos escaparam: procure o alvo logo que ele aparece.",l4:"Você erra mais para {d}: ajuste o movimento do mouse.",l5:"Ótimo treino! Suba a dificuldade.",
+left:"esquerda",right:"direita",up:"cima",down:"baixo",rg:"Seus reflexos estão ótimos!",rm:"Bons reflexos. Treine com o monitor bem posicionado e sem distrações.",rb:"Descanse, hidrate-se e tente de novo. Mouse e monitor bons ajudam."},
+en:{nc:"Credits",nt:"Training",nr:"Reflexes",ns:"Settings",hero:"Aim and reflex training for Prison Life, made by {n}.",ch:"Credits",maker:"Creator: {n}",c2:"AI analysis: Google Gemini",c3:"Icons: Lucide",c4:"Code made with help from Claude (Anthropic)",th:"Terms of use",t1:"Free to use, only for practice and fun.",t2:"Your data and AI key are saved only in this browser.",t3:"When you use the AI, a summary of your training numbers is sent to Google Gemini. Don't send personal data.",t4:"The AI can be wrong. Use the tips as a guide.",t5:"Prison Life and Roblox belong to their owners. This site is not affiliated with them.",dh:"This is not a hack or exploit",dp:"PL Bot does not connect to Roblox or Prison Life, does not read or change the game, and automates nothing. It is just a training site that runs in your browser.",
+tsub:"Hit 20 targets. Your cursor becomes an aim during training.",de:"Easy",dm:"Medium",dd:"Hard",start:"Start",again:"Train again",sh:"Hits",sa:"Accuracy",sm:"Avg time",sl:"Remaining",idle:"Press Start to begin.",
+ait:"PL Bot analysis",wait:"PL Bot is analyzing…",redo:"Analyze again",aiOff:"No AI right now ({e}). Local tips:",ask:"Ask PL Bot for tips",
+rsub:"Click as soon as the screen turns green. 5 rounds.",rh:"Your recent averages",rIdle:"Click to start",rWait:"Wait for green…",rGo:"NOW!",rEarly:"Too soon!",rNext:"Click to continue",rEarlyS:"Click to try again",
+lang:"Language",yn:"Your name",cur:"Cursor",img:"Use my image",curN:"This is the real system cursor. During training it becomes the aim.",ai:"AI (Gemini)",key:"Gemini API key",model:"Model",save:"Save",test:"Test connection",clear:"Clear history",saved:"Saved!",ok:"Connection OK.",cDef:"Default",cArrow:"Neon arrow",cDot:"Dot",cRing:"Ring",cDia:"Diamond",cImg:"My image",
+lg:"English",
+l1:"Accuracy is low: aim first, click after.",l2:"You take long to hit: trust your eye and cut reaction time.",l3:"Many targets escaped: look for the target as soon as it appears.",l4:"You miss more to the {d}: adjust your mouse movement.",l5:"Great training! Raise the difficulty.",
+left:"left",right:"right",up:"top",down:"bottom",rg:"Your reflexes are great!",rm:"Good reflexes. Train with a well-placed monitor and no distractions.",rb:"Rest, hydrate and try again. A good mouse and monitor help."}};
+const DIFF={easy:{r:34,life:2200},mid:{r:25,life:1600},hard:{r:18,life:1100}},TOTAL=20;
+const svg=(b,w=32)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${w}" viewBox="0 0 32 32">${b}</svg>`;
+const ST='stroke="#06080f" stroke-width="5" fill="none"',SN='stroke="#22e6ff" stroke-width="2.4" fill="none"';
+const CURS={
+ arrow:{n:"cArrow",s:svg('<path d="M4 3l20 9-8.5 2.5L12 23z" fill="#22e6ff" stroke="#06080f" stroke-width="2" stroke-linejoin="round"/>'),x:4,y:3},
+ dot:{n:"cDot",s:svg('<circle cx="16" cy="16" r="6" fill="#22e6ff" stroke="#06080f" stroke-width="2"/>'),x:16,y:16},
+ ring:{n:"cRing",s:svg(`<circle cx="16" cy="16" r="9" ${ST}/><circle cx="16" cy="16" r="9" ${SN}/>`),x:16,y:16},
+ dia:{n:"cDia",s:svg(`<path d="M16 5l11 11-11 11L5 16z" ${ST}/><path d="M16 5l11 11-11 11L5 16z" ${SN}/>`),x:16,y:16}};
+const AIM=svg('<g stroke="#06080f" stroke-width="5" stroke-linecap="round"><path d="M16 3v9M16 20v9M3 16h9M20 16h9"/></g><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 3v9M16 20v9M3 16h9M20 16h9"/></g><circle cx="16" cy="16" r="2" fill="#fff" stroke="#06080f" stroke-width="1"/>');
+const curCss=(s,x,y,fb)=>`url("data:image/svg+xml,${encodeURIComponent(s)}") ${x} ${y}, ${fb}`;
+let S=Object.assign({lang:'pt',name:'Matheus',cur:'default',img:'',key:'',model:'gemini-2.5-flash'},JSON.parse(localStorage.getItem('plbot_s')||'{}'));
+let H=Object.assign({ref:[]},JSON.parse(localStorage.getItem('plbot_h')||'{}'));
+const t=(k,v={})=>(L[S.lang][k]||L.pt[k]||k).replace(/\{(\w+)\}/g,(_,a)=>v[a]);
+const saveS=()=>localStorage.setItem('plbot_s',JSON.stringify(S)), saveH=()=>localStorage.setItem('plbot_h',JSON.stringify(H));
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function applyCursor(){
+ const r=document.documentElement.style; let v='auto';
+ if(S.cur==='img'&&S.img) v=`url("${S.img}") 16 16, auto`;
+ else if(CURS[S.cur]){const c=CURS[S.cur];v=curCss(c.s,c.x,c.y,'auto')}
+ r.setProperty('--cur-ui',v); r.setProperty('--cur-aim',curCss(AIM,16,16,'crosshair'));
+}
+function render(){
+ document.documentElement.lang=S.lang==='pt'?'pt-BR':'en';
+ $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ $('#heroSub').textContent=t('hero',{n:S.name}); $('#credMaker').textContent=t('maker',{n:S.name});
+ $$('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
+ $('#nameIn').value=S.name; $('#keyIn').value=S.key; $('#modelIn').value=S.model;
+ const items=[['default','cDef','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3l7 17 2.5-7.5L21 10z"/></svg>']].concat(Object.entries(CURS).map(([k,c])=>[k,c.n,c.s]));
+ if(S.img) items.push(['img','cImg',`<img src="${S.img}" alt="">`]);
+ $('#curs').innerHTML=items.map(([k,n,s])=>`<button data-c="${k}" class="${S.cur===k?'on':''}">${s}<span>${t(n)}</span></button>`).join('');
+ $('#aMsg').textContent=t('idle'); if(!G.run) $('#aMsg').hidden=false;
+ rReset(); drawBars(); applyCursor(); icons();
+}
+$$('nav button').forEach(b=>b.onclick=()=>{
+ $$('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));
+ if(G.run) endGame(true); rs.state='idle'; clearTimeout(rs.tm); rReset();
+});
+$('#langSeg').onclick=e=>{const l=e.target.closest('[data-l]');if(l){S.lang=l.dataset.l;saveS();render()}};
+$('#nameIn').oninput=e=>{S.name=e.target.value.trim()||'Matheus';saveS();$('#heroSub').textContent=t('hero',{n:S.name});$('#credMaker').textContent=t('maker',{n:S.name})};
+$('#curs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){S.cur=b.dataset.c;saveS();render()}};
+$('#pick').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{
+ const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),k=Math.min(32/im.width,32/im.height);
+ x.drawImage(im,(32-im.width*k)/2,(32-im.height*k)/2,im.width*k,im.height*k);S.img=c.toDataURL('image/png');S.cur='img';saveS();render()};
+ im.src=URL.createObjectURL(f)};
+$('#save').onclick=()=>{S.key=$('#keyIn').value.trim();S.model=$('#modelIn').value.trim()||'gemini-2.5-flash';saveS();$('#cfgMsg').textContent=t('saved')};
+$('#test').onclick=async()=>{S.key=$('#keyIn').value.trim();S.model=$('#modelIn').value.trim()||'gemini-2.5-flash';saveS();
+ $('#cfgMsg').textContent='…';try{await gemini('ok','Reply only: ok');$('#cfgMsg').textContent=t('ok')}catch(e){$('#cfgMsg').textContent=e.message}};
+$('#clear').onclick=()=>{H.ref=[];saveH();drawBars();$('#cfgMsg').textContent=t('saved')};
+
+/* ---------- IA ---------- */
+async function gemini(prompt,sys){
+ const key=S.key||DEFAULT_KEY; if(!key) throw new Error('sem chave / no key');
+ const cfg={temperature:.7,maxOutputTokens:1200}; if(/2\.5-flash/.test(S.model)) cfg.thinkingConfig={thinkingBudget:0};
+ let r; try{ r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(S.model)}:generateContent`,{method:'POST',
+  headers:{'Content-Type':'application/json','x-goog-api-key':key},
+  body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:cfg})});
+ }catch(e){throw new Error('rede / network')}
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok) throw new Error(r.status===429?'limite / rate limit (429)':(d.error&&d.error.message||('erro '+r.status)).slice(0,120));
+ const txt=((d.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+ if(!txt) throw new Error('resposta vazia / empty');
+ return txt;
+}
+const sysPrompt=()=>`Você é o PL Bot, treinador de mira e reflexos de Prison Life (Roblox). Responda em ${t('lg')}. Jogador: ${S.name}, experiente. Tom amigável, positivo e direto. Máximo 150 palavras: 1 frase de resumo, 2 pontos a melhorar e 3 treinos práticos. Use listas com "- " e **negrito** simples. Use só os números recebidos e não invente dados. Se o resultado for ótimo, diga isso.`;
+function md(s){return esc(s).split('\n').map(l=>l.trim()).filter(Boolean).map(l=>/^[-*] /.test(l)?`<li>${l.slice(2)}</li>`:`<p>${l}</p>`).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(<li>.*?<\/li>)+/g,m=>`<ul>${m}</ul>`)}
+async function aiBox(el,prompt,localTips){
+ el.hidden=false; el.innerHTML=`<h2><i data-lucide="sparkles"></i>${t('ait')}</h2><div class="body">${t('wait')}</div>`; icons();
+ let html; try{html=md(await gemini(prompt,sysPrompt()))}
+ catch(e){html=`<p>${esc(t('aiOff',{e:e.message}))}</p>`+md(localTips.map(x=>'- '+x).join('\n'))}
+ el.innerHTML=`<h2><i data-lucide="sparkles"></i>${t('ait')}</h2><div class="body">${html}</div><div class="row" style="margin:12px 0 0"><button class="btn ghost"><i data-lucide="refresh-cw"></i>${t('redo')}</button></div>`;
+ $('button',el).onclick=()=>aiBox(el,prompt,localTips); icons();
+}
+
+/* ---------- Treino de mira ---------- */
+let diff='mid',G={run:false};
+$('#diff').onclick=e=>{const b=e.target.closest('[data-d]');if(b&&!G.run){diff=b.dataset.d;$$('#diff button').forEach(x=>x.classList.toggle('on',x===b))}};
+$('#go').onclick=()=>G.run?endGame(true):startGame();
+function startGame(){
+ G={run:true,i:0,hit:0,miss:0,exp:0,times:[],mdx:[],mdy:[],cur:null};
+ $('#aMsg').hidden=true; $('#tAi').hidden=true; $('#go span').textContent=t('start'); $('#go').disabled=true; upStats(); spawn();
+}
+function upStats(){
+ const sh=G.hit+G.miss; $('#sHit').textContent=G.hit; $('#sAcc').textContent=sh?Math.round(G.hit/sh*100)+'%':'-';
+ $('#sAvg').textContent=G.times.length?Math.round(G.times.reduce((a,b)=>a+b,0)/G.times.length)+'ms':'-'; $('#sLeft').textContent=TOTAL-G.i;
+}
+function spawn(){
+ if(G.i>=TOTAL) return endGame(false);
+ const a=$('#arena'),w=a.clientWidth,h=a.clientHeight,D=DIFF[diff],r=D.r,el=document.createElement('div');
+ const x=r+Math.random()*(w-2*r),y=r+Math.random()*(h-2*r);
+ el.className='tg'; el.style.cssText=`width:${r*2}px;height:${r*2}px;left:${x-r}px;top:${y-r}px;--life:${D.life}ms`; a.appendChild(el);
+ G.cur={el,x,y,r,t0:performance.now(),to:setTimeout(()=>{if(!G.cur)return;G.exp++;next()},D.life)};
+}
+function next(){ if(G.cur){clearTimeout(G.cur.to);G.cur.el.remove();G.cur=null} G.i++; upStats(); const g=G; setTimeout(()=>{if(G===g&&g.run)spawn()},260) }
+$('#arena').addEventListener('pointerdown',e=>{
+ if(!G.run||!G.cur) return; const b=$('#arena').getBoundingClientRect(),cx=e.clientX-b.left,cy=e.clientY-b.top,c=G.cur;
+ if(Math.hypot(cx-c.x,cy-c.y)<=c.r){G.hit++;G.times.push(Math.round(performance.now()-c.t0));next()}
+ else{G.miss++;G.mdx.push(cx-c.x);G.mdy.push(cy-c.y);upStats()}
+});
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+function endGame(abort){
+ const g=G; g.run=false; if(g.cur){clearTimeout(g.cur.to);g.cur.el.remove();g.cur=null}
+ $('#go').disabled=false; $('#aMsg').hidden=false; $('#aMsg').textContent=t('idle'); $('#go span').textContent=t('again');
+ if(abort||g.i<TOTAL){ $('#go span').textContent=t('start'); return }
+ const sh=g.hit+g.miss,acc=sh?Math.round(g.hit/sh*100):0,at=Math.round(avg(g.times));
+ const st={modo:diff,alvos:TOTAL,acertos:g.hit,cliques_errados:g.miss,alvos_perdidos:g.exp,precisao_pct:acc,tempo_medio_ms:at,melhor_ms:g.times.length?Math.min(...g.times):null,pior_ms:g.times.length?Math.max(...g.times):null,raio_alvo_px:DIFF[diff].r,vies_horizontal_px:Math.round(avg(g.mdx)),vies_vertical_px:Math.round(avg(g.mdy))};
+ const tips=[]; const hx=avg(g.mdx),hy=avg(g.mdy),r=DIFF[diff].r;
+ if(acc<70) tips.push(t('l1')); if(at>(DIFF[diff].life*.6)) tips.push(t('l2')); if(g.exp>3) tips.push(t('l3'));
+ if(Math.abs(hx)>r*.35) tips.push(t('l4',{d:t(hx>0?'right':'left')})); else if(Math.abs(hy)>r*.35) tips.push(t('l4',{d:t(hy>0?'down':'up')}));
+ if(!tips.length) tips.push(t('l5'));
+ aiBox($('#tAi'),`Treino de mira concluído. Números: ${JSON.stringify(st)}. Viés positivo horizontal = errou para a direita; vertical positivo = errou para baixo.`,tips);
+}
+
+/* ---------- Reflexos ---------- */
+let rs={state:'idle',times:[],tm:0,t0:0};
+const box=$('#rbox'),RN=5;
+function rSet(cls,main,sm=''){box.className=cls;box.innerHTML=`<div>${main}<small>${sm}</small></div>`}
+function rReset(){ rs.state='idle'; rSet('',t('rIdle')) }
+function rWait(){ rs.state='wait'; rSet('wait',t('rWait'),`${rs.times.length}/${RN}`); rs.tm=setTimeout(()=>{rs.state='go';rs.t0=performance.now();rSet('go',t('rGo'))},1400+Math.random()*2800) }
+box.onpointerdown=()=>{
+ if(rs.state==='idle'){rs.times=[];rWait()}
+ else if(rs.state==='wait'){clearTimeout(rs.tm);rs.state='early';rSet('wait',t('rEarly'),t('rEarlyS'))}
+ else if(rs.state==='early'||rs.state==='between') rWait();
+ else if(rs.state==='go'){
+  const ms=Math.round(performance.now()-rs.t0); rs.times.push(ms);
+  if(rs.times.length<RN){rs.state='between';rSet('',ms+' ms',t('rNext'))} else rDone();
+ }
+};
+function rDone(){
+ rs.state='idle'; const a=Math.round(avg(rs.times)),best=Math.min(...rs.times);
+ H.ref.push(a); H.ref=H.ref.slice(-8); saveH(); drawBars();
+ rSet('',a+' ms',`${rs.times.join(' · ')} ms — ${t('rIdle')}`);
+ const tips=[t(a<230?'rg':a<320?'rm':'rb')];
+ const el=$('#rAi'); el.hidden=false;
+ el.innerHTML=`<h2><i data-lucide="sparkles"></i>${t('ait')}</h2><p>${esc(tips[0])}</p><div class="row" style="margin:12px 0 0"><button class="btn"><i data-lucide="bot"></i>${t('ask')}</button></div>`;
+ $('button',el).onclick=()=>aiBox(el,`Teste de reflexo concluído (5 rodadas, em ms): ${JSON.stringify({rodadas:rs.times,media:a,melhor:best,medias_anteriores:H.ref.slice(0,-1)})}. Dê dicas para melhorar o tempo de reação em jogos de tiro.`,tips);
+ icons();
+}
+function drawBars(){
+ const m=Math.max(400,...H.ref); $('#bars').innerHTML=H.ref.length?H.ref.map(v=>`<div style="height:${Math.round(v/m*100)}%"><span>${v}</span></div>`).join(''):'';
+}
+render();
+</script>
+</body>
+</html>
